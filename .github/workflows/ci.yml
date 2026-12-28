@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DB_URL: postgresql://root:root@localhost:5432/marketing_db?sslmode=disable
+      DB_URL: postgresql://root:root@localhost:5434/marketing_db?sslmode=disable
 
     services:
       postgres:
@@ -25,7 +25,7 @@ jobs:
           POSTGRES_PASSWORD: root
           POSTGRES_DB: marketing_db
         ports:
-          - 5432:5432
+          - 5434:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
