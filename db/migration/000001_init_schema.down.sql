@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS "risk_events";
+DROP TABLE IF EXISTS "risk_roster";
+DROP TABLE IF EXISTS "redemption_tasks";
+DROP TABLE IF EXISTS "wallet_ledgers";
+DROP TABLE IF EXISTS "wallets";
+DROP TABLE IF EXISTS "draw_records";
+DROP TABLE IF EXISTS "campaign_prizes";
+DROP TABLE IF EXISTS "campaigns";
+DROP TABLE IF EXISTS "priority_configs";
+DROP TABLE IF EXISTS "code_snapshots";
+DROP TABLE IF EXISTS "box_reverse_quotas";
+DROP TABLE IF EXISTS "consumers";
+DROP TABLE IF EXISTS "entities";

@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+app.env
+.envrc
+*.exe
+*.test
+*.out
