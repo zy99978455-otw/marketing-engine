@@ -3,18 +3,22 @@ package db
 import (
 	"context"
 	"log"
+	"marketing-engine/util"
 	"os"
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const testDBSource = "postgresql://root:root@localhost:5434/marketing_db?sslmode=disable"
-
 var testStore Store
 
 func TestMain(m *testing.M) {
-	connPool, err := pgxpool.New(context.Background(), testDBSource)
+	config, err := util.LoadConfig("../..")
+	if err != nil {
+		log.Fatal("cannot load config:", err)
+	}
+
+	connPool, err := pgxpool.New(context.Background(), config.DBURL)
 	if err != nil {
 		log.Fatal("cannot connect to db:", err)
 	}
