@@ -10,6 +10,7 @@ import (
 // Store 组合了所有单条 sqlc 查询以及自定义事务方法
 type Store interface {
 	Querier
+	ExecTx(ctx context.Context, fn func(Querier) error) error
 }
 
 type SQLStore struct {
@@ -24,8 +25,8 @@ func NewStore(connPool *pgxpool.Pool) Store {
 	}
 }
 
-// execTx 在单个数据库事务内执行回调函数，出错自动回滚
-func (store *SQLStore) execTx(ctx context.Context, fn func(*Queries) error) error {
+// ExecTx 在单个数据库事务内执行回调函数，出错自动回滚
+func (store *SQLStore) ExecTx(ctx context.Context, fn func(Querier) error) error {
 	tx, err := store.connPool.Begin(ctx)
 	if err != nil {
 		return err
