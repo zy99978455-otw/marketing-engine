@@ -7,6 +7,7 @@ package db
 
 import (
 	"context"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 )
@@ -42,8 +43,8 @@ type CreateCampaignParams struct {
 	OverrideCampaignIds  []byte             `json:"override_campaign_ids"`
 	CrossRateLimitBps    int32              `json:"cross_rate_limit_bps"`
 	Status               string             `json:"status"`
-	StartAt              pgtype.Timestamptz `json:"start_at"`
-	EndAt                pgtype.Timestamptz `json:"end_at"`
+	StartAt              time.Time          `json:"start_at"`
+	EndAt                time.Time          `json:"end_at"`
 	ApprovedAt           pgtype.Timestamptz `json:"approved_at"`
 }
 

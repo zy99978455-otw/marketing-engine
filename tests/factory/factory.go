@@ -132,8 +132,8 @@ func SeedBaseCampaignWithPrize(t *testing.T, store db.Store, stock int32) (db.Ca
 		OverrideCampaignIds:  []byte(`[]`),
 		CrossRateLimitBps:    2000,
 		Status:               "ACTIVE",
-		StartAt:              pgtype.Timestamptz{Time: now.Add(-1 * time.Hour), Valid: true},
-		EndAt:                pgtype.Timestamptz{Time: now.Add(24 * time.Hour), Valid: true},
+		StartAt:              now.Add(-1 * time.Hour),
+		EndAt:                now.Add(24 * time.Hour),
 		ApprovedAt:           pgtype.Timestamptz{Time: now.Add(-30 * time.Minute), Valid: true},
 	})
 	require.NoError(t, err)

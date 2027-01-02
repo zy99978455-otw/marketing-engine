@@ -5,6 +5,8 @@
 package db
 
 import (
+	"time"
+
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
@@ -16,8 +18,8 @@ type BoxReverseQuota struct {
 	// 扫一反多剩余可返利瓶数额度
 	RemainQuota int32 `json:"remain_quota"`
 	// 拆箱互斥标记
-	IsUnboxed bool               `json:"is_unboxed"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	IsUnboxed bool      `json:"is_unboxed"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type Campaign struct {
@@ -47,13 +49,13 @@ type Campaign struct {
 	// 异地开瓶率熔断红线（万分比）
 	CrossRateLimitBps int32 `json:"cross_rate_limit_bps"`
 	// DRAFT / PENDING_AUDIT / ACTIVE / PAUSED / EXPIRED / CLOSED
-	Status  string             `json:"status"`
-	StartAt pgtype.Timestamptz `json:"start_at"`
-	EndAt   pgtype.Timestamptz `json:"end_at"`
+	Status  string    `json:"status"`
+	StartAt time.Time `json:"start_at"`
+	EndAt   time.Time `json:"end_at"`
 	// 审批通过时间，红线：仅对之后新开瓶生效
 	ApprovedAt pgtype.Timestamptz `json:"approved_at"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt  pgtype.Timestamptz `json:"updated_at"`
+	CreatedAt  time.Time          `json:"created_at"`
+	UpdatedAt  time.Time          `json:"updated_at"`
 }
 
 type CampaignPrize struct {
@@ -83,8 +85,8 @@ type CampaignPrize struct {
 	// NEXT_LEVEL / LOWEST_LEVEL
 	DowngradeStrategy pgtype.Text `json:"downgrade_strategy"`
 	// 是否无前置条件的兜底末等奖
-	IsFallbackLowest bool               `json:"is_fallback_lowest"`
-	CreatedAt        pgtype.Timestamptz `json:"created_at"`
+	IsFallbackLowest bool      `json:"is_fallback_lowest"`
+	CreatedAt        time.Time `json:"created_at"`
 }
 
 type CodeSnapshot struct {
@@ -118,16 +120,16 @@ type CodeSnapshot struct {
 	IsOpened       bool               `json:"is_opened"`
 	OpenedAt       pgtype.Timestamptz `json:"opened_at"`
 	OpenedByOpenid pgtype.Text        `json:"opened_by_openid"`
-	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+	UpdatedAt      time.Time          `json:"updated_at"`
 }
 
 type Consumer struct {
 	// 微信 OpenID
 	Openid string `json:"openid"`
 	// 人群标签，如 ["NEW_USER", "HIGH_FREQ"]
-	Tags      []byte             `json:"tags"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	Tags      []byte    `json:"tags"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type DrawRecord struct {
@@ -149,8 +151,8 @@ type DrawRecord struct {
 	// 活动过滤/裁决/降级/防窜货完整决策瀑布流
 	DecisionTrace []byte `json:"decision_trace"`
 	// ISSUED / BLOCKED / FAILED
-	Status    string             `json:"status"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 type Entity struct {
@@ -176,10 +178,10 @@ type Entity struct {
 	// 终端市场等级：GOOD / NORMAL / POOR
 	MarketLevel pgtype.Text `json:"market_level"`
 	// 近一年异地开瓶率（万分比，2000=20%）
-	CrossRegionRateBps int32              `json:"cross_region_rate_bps"`
-	Status             string             `json:"status"`
-	CreatedAt          pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt          pgtype.Timestamptz `json:"updated_at"`
+	CrossRegionRateBps int32     `json:"cross_region_rate_bps"`
+	Status             string    `json:"status"`
+	CreatedAt          time.Time `json:"created_at"`
+	UpdatedAt          time.Time `json:"updated_at"`
 }
 
 type PriorityConfig struct {
@@ -187,9 +189,9 @@ type PriorityConfig struct {
 	// SCOPE / TIME / CONSUMER_FORM
 	Dimension string `json:"dimension"`
 	// 拖拽排序后的优先级数组
-	OrderedKeys []byte             `json:"ordered_keys"`
-	Version     int32              `json:"version"`
-	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+	OrderedKeys []byte    `json:"ordered_keys"`
+	Version     int32     `json:"version"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 type RedemptionTask struct {
@@ -204,9 +206,9 @@ type RedemptionTask struct {
 	// AUTO(自动上账) / MANUAL(财务手动上账)
 	AccountingMode string `json:"accounting_mode"`
 	// UNUSED / REDEEMED / PENDING_SIGN / SIGNED / ACCOUNTED / CLOSED
-	Status    string             `json:"status"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type RiskEvent struct {
@@ -218,9 +220,9 @@ type RiskEvent struct {
 	TargetID   pgtype.Text `json:"target_id"`
 	CampaignID pgtype.Int8 `json:"campaign_id"`
 	// 触发指标快照，如激增倍数、概率偏差值
-	Detail    []byte             `json:"detail"`
-	Notified  bool               `json:"notified"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	Detail    []byte    `json:"detail"`
+	Notified  bool      `json:"notified"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 type RiskRoster struct {
@@ -231,10 +233,10 @@ type RiskRoster struct {
 	// HIGH_FREQ_SCAN / NON_BRAND_CODE / CROSS_RATE_EXCEEDED
 	ReasonCode string `json:"reason_code"`
 	// 督察移出后置false，再次违规可二次激活
-	IsActive  bool               `json:"is_active"`
-	HitCount  int32              `json:"hit_count"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	IsActive  bool      `json:"is_active"`
+	HitCount  int32     `json:"hit_count"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type Wallet struct {
@@ -254,8 +256,8 @@ type Wallet struct {
 	// 已提现或已使用（分）
 	Used int64 `json:"used"`
 	// 乐观锁版本号
-	Version   int32              `json:"version"`
-	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	Version   int32     `json:"version"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type WalletLedger struct {
@@ -274,6 +276,6 @@ type WalletLedger struct {
 	// 渠道费用定时解冻时间
 	UnfreezeAt pgtype.Timestamptz `json:"unfreeze_at"`
 	// PENDING / SUCCESS / FAILED / ROLLED_BACK
-	Status    string             `json:"status"`
-	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
 }

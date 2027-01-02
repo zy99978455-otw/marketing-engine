@@ -6,6 +6,8 @@ package db
 
 import (
 	"context"
+
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type Querier interface {
@@ -15,12 +17,14 @@ type Querier interface {
 	CreateCodeSnapshot(ctx context.Context, arg CreateCodeSnapshotParams) (CodeSnapshot, error)
 	CreateDrawRecord(ctx context.Context, arg CreateDrawRecordParams) (DrawRecord, error)
 	CreateEntity(ctx context.Context, arg CreateEntityParams) (Entity, error)
+	CreateRiskEvent(ctx context.Context, arg CreateRiskEventParams) (RiskEvent, error)
 	CreateWalletLedger(ctx context.Context, arg CreateWalletLedgerParams) (WalletLedger, error)
 	CreditWalletAvailable(ctx context.Context, arg CreditWalletAvailableParams) (Wallet, error)
 	CreditWalletFrozen(ctx context.Context, arg CreditWalletFrozenParams) (Wallet, error)
 	DeductBoxQuota(ctx context.Context, arg DeductBoxQuotaParams) (BoxReverseQuota, error)
 	DeductPrizeStock(ctx context.Context, id int64) (CampaignPrize, error)
 	EnsureWallet(ctx context.Context, arg EnsureWalletParams) error
+	GetActiveRiskRoster(ctx context.Context, arg GetActiveRiskRosterParams) (RiskRoster, error)
 	GetBoxQuotaForUpdate(ctx context.Context, boxCode string) (BoxReverseQuota, error)
 	GetCodeSnapshotForUpdate(ctx context.Context, code string) (CodeSnapshot, error)
 	GetEntityByCode(ctx context.Context, entityCode string) (Entity, error)
@@ -28,8 +32,10 @@ type Querier interface {
 	ListActiveCampaignsByBrand(ctx context.Context, arg ListActiveCampaignsByBrandParams) ([]Campaign, error)
 	ListPriorityConfigs(ctx context.Context) ([]PriorityConfig, error)
 	ListPrizesByCampaign(ctx context.Context, campaignID int64) ([]CampaignPrize, error)
+	ListRiskEventsByTarget(ctx context.Context, targetID pgtype.Text) ([]RiskEvent, error)
 	MarkCodeOpened(ctx context.Context, arg MarkCodeOpenedParams) (CodeSnapshot, error)
 	UpsertPriorityConfig(ctx context.Context, arg UpsertPriorityConfigParams) (PriorityConfig, error)
+	UpsertRiskRoster(ctx context.Context, arg UpsertRiskRosterParams) (RiskRoster, error)
 }
 
 var _ Querier = (*Queries)(nil)
